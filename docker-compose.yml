@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build: .
+    container_name: ai-telegram-bot
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - DEBUG=${DEBUG:-False}
+    volumes:
+      # Монтируем данные для сохранения между перезапусками
+      - ./app/data:/app/app/data:ro
+    # Если нужен веб-сервер, раскомментируйте:
+    # ports:
+    #   - "8000:8000"
+    # command: python run.py
+    
+    # Для простого бота используем:
+    command: python run_simple_bot.py
+    
+    # Проверка здоровья контейнера
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health')" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+      # Отключаем healthcheck для простого бота
+      disable: true

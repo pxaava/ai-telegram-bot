@@ -1,0 +1,25 @@
+"""
+Скрипт запуска ИИ-агента с Telegram ботом
+"""
+import uvicorn
+import sys
+import os
+
+# Добавляем корневую директорию в PYTHONPATH
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+if __name__ == "__main__":
+    print("🤖 Запуск ИИ-агента с Telegram ботом...")
+    print("📋 Проверьте настройки в файле .env перед запуском!")
+    print("🌐 Сервер будет доступен по адресу: http://localhost:8000")
+    print("📖 Документация API: http://localhost:8000/docs")
+    print("❤️ Проверка состояния: http://localhost:8000/health")
+    print("-" * 50)
+    
+    uvicorn.run(
+        "app.main:app",
+        host="0.0.0.0",
+        port=8000,
+        reload=True,
+        log_level="info"
+    )
